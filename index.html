@@ -290,7 +290,11 @@ section{position:relative;padding-block:130px}
 .proc-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:40px}
 .proc-head .lead{justify-self:end}
 .proc{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
-.stage{position:sticky;top:120px}
+.stage{position:sticky;top:84px;z-index:3}
+.stage-head{margin-bottom:22px}
+.stage-title{font-size:clamp(30px,3.2vw,44px);margin-top:12px}
+.p-lead{padding:6px 0 30px 34px;border-left:2px solid var(--line);max-width:480px}
+@media (min-width:1061px) and (max-height:860px){.device{max-width:500px}.stage-title{font-size:clamp(28px,2.8vw,38px)}}
 .device{position:relative;border-radius:26px;background:var(--navy);padding:12px;box-shadow:0 60px 100px -50px rgba(6,25,43,.7),0 0 0 1px rgba(6,25,43,.08)}
 .device-bar{display:flex;align-items:center;gap:7px;padding:6px 8px 14px}
 .device-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
@@ -343,7 +347,7 @@ section{position:relative;padding-block:130px}
 .dots button{width:8px;height:8px;border-radius:8px;border:0;background:#cdd9e0;cursor:pointer;transition:width .4s var(--ease),background .4s}
 .dots button.on{width:28px;background:var(--coral)}
 .p-steps{display:grid}
-.p-step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:30px 0 30px 34px;border-left:2px solid var(--line);position:relative;opacity:.35;transition:opacity .5s ease}
+.p-step{min-height:40vh;display:flex;flex-direction:column;justify-content:center;padding:30px 0 30px 34px;border-left:2px solid var(--line);position:relative;opacity:.35;transition:opacity .5s ease}
 .p-step::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:linear-gradient(var(--teal),var(--coral));transform:scaleY(0);transform-origin:top;transition:transform .8s var(--ease)}
 .p-step.on{opacity:1}
 .p-step.on::before{transform:scaleY(1)}
@@ -356,12 +360,15 @@ section{position:relative;padding-block:130px}
 @media (max-width:1060px){
   .proc-head{grid-template-columns:1fr;gap:16px}.proc-head .lead{justify-self:start}
   .proc{grid-template-columns:1fr;gap:0}
-  .stage{top:76px;z-index:3;background:#fff;padding:10px 0 14px;margin-inline:-24px;padding-inline:24px}
+  .stage{top:66px;z-index:3;background:#fff;padding:10px 0 12px;margin-inline:-24px;padding-inline:24px;box-shadow:0 14px 20px -18px rgba(6,25,43,.25)}
+  .stage-head{margin-bottom:10px}.stage-head .eyebrow{display:none}
+  .stage-title{font-size:clamp(24px,4.2vw,34px);margin-top:0}
+  .p-lead{padding:18px 0 18px 24px;font-size:16.5px}
   .device{max-width:560px;margin-inline:auto;padding:8px;border-radius:20px}
   .device-bar{padding:4px 6px 8px}
   .screen{aspect-ratio:16/10.5}
   .dots{margin-top:10px}
-  .p-step{min-height:48vh;padding:26px 0 26px 24px}
+  .p-step{min-height:34vh;padding:22px 0 22px 24px}
 }
 @media (max-width:640px){
   .scr{padding:14px;gap:9px}
@@ -376,7 +383,8 @@ section{position:relative;padding-block:130px}
   .scr-note{display:none}
   .tagc{font-size:10.5px;padding:5px 9px}
   .screen{aspect-ratio:16/13.5}
-  .p-step{min-height:52vh;justify-content:flex-end;padding-bottom:12vh}
+  .p-step{min-height:32vh}
+  .stage-title{font-size:23px}
   .p-step p{font-size:16px}
 }
 
@@ -751,15 +759,12 @@ footer{padding-block:64px 30px;background:#fff;border-top:1px solid var(--line)}
 <!-- ================= PROCESO (pantallas dinámicas) ================= -->
 <section id="proceso" class="process">
   <div class="wrap">
-    <div class="proc-head">
-      <div>
-        <span class="eyebrow rv">Cómo trabajamos</span>
-        <h2 class="h2 rv d1">De la fábrica a tu bodega, en 4 etapas</h2>
-      </div>
-      <p class="lead rv d2">Estamos siempre presentes, para que ninguna orden dependa de la confianza ciega.</p>
-    </div>
     <div class="proc">
       <div class="stage">
+        <div class="stage-head">
+          <span class="eyebrow">Cómo trabajamos</span>
+          <h2 class="h2 stage-title">De la fábrica a tu bodega, en 4 etapas</h2>
+        </div>
         <div class="device">
           <div class="device-bar"><i></i><i></i><i></i><span>Ejemplo de orden</span></div>
           <div class="screen">
@@ -821,6 +826,7 @@ footer{padding-block:64px 30px;background:#fff;border-top:1px solid var(--line)}
         </div>
       </div>
       <div class="p-steps">
+        <p class="lead p-lead">Estamos siempre presentes, para que ninguna orden dependa de la confianza ciega.</p>
         <div class="p-step on" data-step="0">
           <span class="p-num">01</span>
           <h3>Requerimiento</h3>
@@ -1336,15 +1342,30 @@ function t(es){ return (LANG === 'en' && I18N_EN[es]) ? I18N_EN[es] : es; }
     dots.forEach(function(d, k){ d.classList.toggle('on', k === i); });
     pSteps.forEach(function(s, k){ s.classList.toggle('on', k === i); });
   }
-  if('IntersectionObserver' in window){
-    var so = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ setStage(pSteps.indexOf(e.target)); } });
-    }, {rootMargin: innerWidth <= 1060 ? '-62% 0px -22% 0px' : '-45% 0px -45% 0px'});
-    pSteps.forEach(function(s){ so.observe(s); });
+  var stageEl = document.querySelector('.stage'), stageIdx = -1, pTick = false;
+  function stageLine(){
+    if(innerWidth <= 1060){ var sb = stageEl.getBoundingClientRect().bottom; return sb + (innerHeight - sb) * .1; }
+    return innerHeight * .5;
   }
+  function pickStage(){
+    pTick = false;
+    var idx = 0;
+    if(innerWidth <= 1060){
+      var sb = stageEl.getBoundingClientRect().bottom;
+      idx = pSteps.length - 1;
+      for(var k = 0; k < pSteps.length; k++){ if(pSteps[k].querySelector('h3').getBoundingClientRect().top >= sb - 2){ idx = k; break; } }
+    } else {
+      var line = stageLine();
+      pSteps.forEach(function(st, k){ if(st.getBoundingClientRect().top < line) idx = k; });
+    }
+    if(idx !== stageIdx){ stageIdx = idx; setStage(idx); }
+  }
+  window.addEventListener('scroll', function(){ if(!pTick){ pTick = true; requestAnimationFrame(pickStage); } }, {passive:true});
+  window.addEventListener('resize', pickStage);
+  pickStage();
   dots.forEach(function(d, i){
     d.addEventListener('click', function(){
-      var s = pSteps[i], f = innerWidth <= 1060 ? .7 : .5, y = s.getBoundingClientRect().top + scrollY - innerHeight * f + s.offsetHeight / 2;
+      var y = pSteps[i].getBoundingClientRect().top + scrollY - stageLine() + 30;
       window.scrollTo({top:y, behavior:'smooth'});
     });
   });
