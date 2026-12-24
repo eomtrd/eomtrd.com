@@ -886,6 +886,36 @@ header:not(.scrolled){background:linear-gradient(rgba(5,5,5,.88),rgba(5,5,5,.45)
 .pc.dk::before{background:linear-gradient(0deg,#071313 30%,rgba(7,19,19,.78) 56%,rgba(7,19,19,.12) 88%)}
 .pc.dk .pn{background:rgba(7,19,19,.72)}
 @media (max-width:760px){.band-in::before{background:linear-gradient(180deg,rgba(25,191,183,.96) 42%,rgba(46,242,232,.55))}}
+
+/* Servicios apilados, igual que las categorías */
+.services{padding-bottom:60px}
+.pc.sk{position:sticky;top:calc(92px + var(--i)*14px);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px clamp(24px,5vw,70px);aspect-ratio:auto;min-height:min(440px,56vh);margin-bottom:26px;padding:clamp(26px,4.6vw,60px);border-radius:36px;transform:scale(var(--sc,1));transform-origin:50% 0;transition:none!important;box-shadow:0 -20px 50px -20px rgba(0,0,0,.65)}
+.pc.sk:hover{box-shadow:0 -20px 50px -20px rgba(0,0,0,.65)}
+.pc.sk .pi{width:clamp(76px,11vw,150px);height:clamp(76px,11vw,150px);background:#0a0a0a;color:#fff}.pc.sk .pi svg{width:44%;height:44%}
+.pc.sk:hover .pi{transform:none}.pc.sk:hover .pi svg{animation:wob .7s var(--e)}
+.pc.sk h3{font-size:clamp(32px,5.4vw,78px);line-height:.96;letter-spacing:-.045em;margin-bottom:14px}
+.pc.sk p{font-size:clamp(16.5px,1.6vw,21px);max-width:600px}
+.pc.sk ul{border:0;padding-top:0;margin-top:20px}
+.pc.sk .pn{align-self:start;background:#0a0a0a;color:#fff;border:0;padding:9px 16px;white-space:nowrap}
+.pc.sk.dk .pi{background:var(--aqua);color:#0a0a0a}.pc.sk.dk .pn{background:var(--aqua);color:#0a0a0a}
+.pc.sk.dk::before{background:linear-gradient(90deg,#071313 30%,rgba(7,19,19,.8) 58%,rgba(7,19,19,.25))}
+.pc.sk.dk>img{object-position:50% 48%}
+.pc.sk:hover>img{transform:none}
+@media (max-width:760px){.pc.sk{grid-template-columns:1fr auto;min-height:390px;border-radius:28px;top:calc(82px + var(--i)*9px);align-content:space-between}.pc.sk .pb{grid-column:1/-1;grid-row:2}.pc.sk .pn{grid-column:2;grid-row:1}.pc.sk h3{font-size:clamp(32px,9.6vw,60px)}.pc.sk.dk::before{background:linear-gradient(0deg,#071313 40%,rgba(7,19,19,.72) 65%,rgba(7,19,19,.2))}}
+
+/* Ruta: mapa casi a pantalla completa, leyenda dentro */
+.map-run{height:400vh}
+.map-pin{top:84px}
+.map,.js .map.rv-s{transform:none}
+.map-in,.map{border-radius:32px}
+.map-in{height:calc(100svh - 104px)!important;min-height:340px}
+.map .legend{position:absolute;left:22px;bottom:22px;margin:0;z-index:2;gap:8px;max-width:calc(100% - 44px)}
+.map .lg{background:rgba(4,20,21,.86);font-size:13.5px;padding:9px 15px}
+.mk>span,.mk.on>span{transition:opacity .9s ease,scale .9s ease}.mk>span{scale:.94}.mk .sea{scale:1}
+@media (min-width:1061px){.map-pin{width:min(1720px,100vw - 48px);margin-left:50%;transform:translateX(-50%)}.route .head{margin-bottom:40px}}
+@media (max-width:640px){.map-run{height:340vh}.map-pin{top:76px}.map-in{height:calc(100svh - 92px)!important}.map-in,.map{border-radius:24px}.map .legend{left:12px;bottom:12px;gap:6px;max-width:calc(100% - 90px)}.map .lg{font-size:12px;padding:6px 11px}}
+@media (prefers-reduced-motion:reduce){.map-run{height:auto}}
+@media (max-width:640px){.map .legend{max-width:calc(100% - 72px);gap:5px}.map .lg{padding:6px 9px;gap:7px}.map .lg i{width:16px}.map .lg i.pt{width:9px;height:9px}}
 </style>
 </head>
 <body>
@@ -1154,11 +1184,11 @@ header:not(.scrolled){background:linear-gradient(rgba(5,5,5,.88),rgba(5,5,5,.45)
       <p class="lead rv d2">Coordinamos cada tramo: fábrica, puerto de origen, tránsito marítimo o aéreo, aduana y entrega final en Latinoamérica.</p>
     </div>
     <p class="map-hint">Desliza para ver la ruta completa →</p>
-    <div class="map-run"><div class="map-pin"><div class="map rv-s" id="map"><div class="map-in" role="group" aria-label="Mapa de ruta de carga desde China, cruzando el océano Pacífico, hasta Latinoamérica"><canvas id="mbase" aria-hidden="true"></canvas><canvas id="mover" aria-hidden="true"></canvas><div class="mk " data-k="asia"><span class="sea">ASIA</span></div><div class="mk " data-k="ocean"><span class="sea">OCÉANO PACÍFICO</span></div><div class="mk " data-k="latam"><span class="sea">LATAM</span></div><div class="mk " data-k="seg"><span class="pill">Seguimiento activo</span></div><div class="mk up" data-k="air"><span class="pill">Carga aérea</span></div><div class="mk " data-k="po"><span class="pill">Puerto de origen</span></div><div class="mk " data-k="mx"><span class="pill">Oficina México</span></div><div class="mk " data-k="ve"><span class="pill">Oficina Venezuela</span></div><div class="mk " data-k="cn"><span class="cardm">China<small>Fábricas auditadas · QC</small></span></div><div class="mk " data-k="la"><span class="cardm">Latinoamérica<small>Aduana · puerta a puerta</small></span></div></div></div><div class="legend rv">
+    <div class="map-run"><div class="map-pin"><div class="map rv-s" id="map"><div class="map-in" role="group" aria-label="Mapa de ruta de carga desde China, cruzando el océano Pacífico, hasta Latinoamérica"><canvas id="mbase" aria-hidden="true"></canvas><canvas id="mover" aria-hidden="true"></canvas><div class="mk " data-k="asia"><span class="sea">ASIA</span></div><div class="mk " data-k="ocean"><span class="sea">OCÉANO PACÍFICO</span></div><div class="mk " data-k="latam"><span class="sea">LATAM</span></div><div class="mk " data-k="seg"><span class="pill">Seguimiento activo</span></div><div class="mk up" data-k="air"><span class="pill">Carga aérea</span></div><div class="mk " data-k="po"><span class="pill">Puerto de origen</span></div><div class="mk " data-k="mx"><span class="pill">Oficina México</span></div><div class="mk " data-k="ve"><span class="pill">Oficina Venezuela</span></div><div class="mk " data-k="cn"><span class="cardm">China<small>Fábricas auditadas · QC</small></span></div><div class="mk " data-k="la"><span class="cardm">Latinoamérica<small>Aduana · puerta a puerta</small></span></div></div><div class="legend">
       <span class="lg"><i></i>Marítimo FCL / LCL</span>
       <span class="lg"><i class="air"></i>Aéreo</span>
       <span class="lg"><i class="pt"></i>Entrega en puerto o almacén acordado</span>
-    </div></div></div>
+    </div></div></div></div>
   </div>
 </section>
 
@@ -1202,7 +1232,7 @@ header:not(.scrolled){background:linear-gradient(rgba(5,5,5,.88),rgba(5,5,5,.45)
       </div>
       <p class="lead rv d2">Desde la búsqueda del proveedor hasta que la mercancía cruza tu puerta, con procesos verificables en cada etapa.</p>
     </div>
-    <div class="pcols"><div class="pcol"><article class="pc rv" style="--k:#2ef2e8"><div class="pt"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><span class="pn">01 · SOURCING</span></div><div><h3>Sourcing estratégico</h3><p>Búsqueda, selección y homologación de proveedores directos en China, con capacidades técnicas reales.</p><ul><li>Negociación comercial</li><li>Cotización de muestras</li></ul></div></article><article class="pc rv" style="--k:#19BFB7"><div class="pt"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h13l3-5h2v7h-2"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="pn">03 · LOGÍSTICA</span></div><div><h3>Logística internacional</h3><p>Transporte marítimo y aéreo, consolidación de cargas, trámites aduanales y entrega en destino.</p><ul><li>Flete FCL y LCL</li><li>Asesoría en aranceles</li></ul></div></article></div><div class="pcol"><article class="pc rv dk" style="--gl:#2ef2e8"><img src="https://images.pexels.com/photos/36122949/pexels-photo-36122949.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy" onerror="this.remove()"><div class="pt"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 11l2 2 4-4"/></svg></span><span class="pn">02 · CALIDAD</span></div><div><h3>Control de calidad</h3><p>Inspecciones antes de la producción, durante el ensamblaje y antes de cerrar el contenedor.</p><ul><li>Informes fotográficos</li><li>Verificación de especificaciones</li></ul></div></article><article class="pc rv" style="--k:#ffffff;--gl:#2ef2e8"><div class="pt"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="pn">04 · SEGURIDAD</span></div><div><h3>Seguridad y confianza</h3><p>Verificación legal de fábricas, contratos validados y seguimiento constante de tus envíos.</p><ul><li>Verificación legal</li><li>Pagos seguros en origen</li></ul></div></article></div></div>
+    <div class="stack"><article class="pc sk" style="--i:0;--k:#2ef2e8"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><div class="pb"><h3>Sourcing estratégico</h3><p>Búsqueda, selección y homologación de proveedores directos en China, con capacidades técnicas reales.</p><ul><li>Negociación comercial</li><li>Cotización de muestras</li></ul></div><span class="pn">01 · SOURCING</span></article><article class="pc sk dk" style="--i:1;"><img src="https://images.pexels.com/photos/36122949/pexels-photo-36122949.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy" onerror="this.remove()"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 11l2 2 4-4"/></svg></span><div class="pb"><h3>Control de calidad</h3><p>Inspecciones antes de la producción, durante el ensamblaje y antes de cerrar el contenedor.</p><ul><li>Informes fotográficos</li><li>Verificación de especificaciones</li></ul></div><span class="pn">02 · CALIDAD</span></article><article class="pc sk" style="--i:2;--k:#19BFB7"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h13l3-5h2v7h-2"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div class="pb"><h3>Logística internacional</h3><p>Transporte marítimo y aéreo, consolidación de cargas, trámites aduanales y entrega en destino.</p><ul><li>Flete FCL y LCL</li><li>Asesoría en aranceles</li></ul></div><span class="pn">03 · LOGÍSTICA</span></article><article class="pc sk" style="--i:3;--k:#ffffff;--gl:#2ef2e8"><span class="pi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div class="pb"><h3>Seguridad y confianza</h3><p>Verificación legal de fábricas, contratos validados y seguimiento constante de tus envíos.</p><ul><li>Verificación legal</li><li>Pagos seguros en origen</li></ul></div><span class="pn">04 · SEGURIDAD</span></article></div>
   </div>
 </section>
 
@@ -1693,26 +1723,31 @@ function t(es){ return (LANG === 'en' && I18N_EN[es]) ? I18N_EN[es] : es; }
     var land=new Path2D(M.land),china=new Path2D(M.cn),grat=new Path2D(M.grat),ids=['484','320','084','340','222','558','188','591','170','862','218','604','076','068','600','152','032','858','192','214','332','630'],la=ids.map(function(i){return new Path2D(M.la[i])}),H=M.H;
     function curve(p){var s=[],i,k;for(i=0;i<p.length-1;i++){var a=p[Math.max(0,i-1)],c=p[i],d=p[i+1],e=p[Math.min(p.length-1,i+2)];for(k=0;k<24;k++){var t=k/24,t2=t*t,t3=t2*t;s.push([0,1].map(function(j){return .5*(2*c[j]+(d[j]-a[j])*t+(2*a[j]-5*c[j]+4*d[j]-e[j])*t2+(3*c[j]-a[j]-3*d[j]+e[j])*t3)}))}}s.push(p[p.length-1]);var L=[0];for(i=1;i<s.length;i++)L.push(L[i-1]+Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]));
       return{len:L[L.length-1],at:function(t){var d=clamp(t,0,1)*L[L.length-1],l=0,h=L.length-1;while(h-l>1){var m=(l+h)>>1;L[m]<=d?l=m:h=m}var f=(d-L[l])/((L[h]-L[l])||1);return[s[l][0]+(s[h][0]-s[l][0])*f,s[l][1]+(s[h][1]-s[l][1])*f,Math.atan2(s[h][1]-s[l][1],s[h][0]-s[l][0])]}}}
-    var A=curve(M.sea),B=curve(M.s2),F=curve(M.air),mks=[].slice.call(run.querySelectorAll('.mk')),W=0,Hh=0,dpr=1,Q=RM?1:0,vis=false,raf=0,pv=0,key='';
+    var A=curve(M.sea),B=curve(M.s2),F=curve(M.air),mks=[].slice.call(run.querySelectorAll('.mk')),W=0,Hh=0,dpr=1,Q=RM?1:0,vis=false,raf=0,pv=0,key='',V=0,pin=run.querySelector('.map-pin'),snap=true;
     function rnd(n){var x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)}
     var gl=[];for(var i=0;gl.length<70&&i<400;i++){var gx=rnd(i)*1200,gy=rnd(i+500)*H;if(!b.isPointInPath(land,gx,gy)&&!b.isPointInPath(china,gx,gy)&&!la.some(function(p){return b.isPointInPath(p,gx,gy)}))gl.push([gx,gy,rnd(i+900)*6.3,6+rnd(i+70)*12])}
     function size(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;Hh=box.clientHeight;[bc,oc].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(Hh*dpr)});key=''}
     function mix(a,c,t){return a+(c-a)*t}
-    function state(q){var s=clamp((q-.07)/.56,0,1),s2=clamp((q-.69)/.15,0,1);s=s<1?s*.35+ease(s)*.65:1;return{s:s,s2:ease(s2),a:ease(clamp((q-.15)/.4,0,1)),z:ease(clamp((q-.86)/.12,0,1))}}
-    function cam(q,T){var wide=W/Hh>1.15,p=T.s<1?A.at(T.s):B.at(T.s2),sea=Math.sin(Math.PI*clamp(T.s,0,1)),w,x=p[0],y=p[1];
-      if(wide){w=470+sea*330;y-=sea*10;x=mix(x,600,T.z);y=mix(y,300,T.z);w=mix(w,1240,T.z)}else{var h=410+sea*130;w=h*W/Hh;x=mix(x,985,T.z);y=mix(y,385,T.z);w=mix(w,Math.max(385,640*W/Hh),T.z)}
-      var h2=w*Hh/W;if(w<1200)x=clamp(x,w/2-10,1210-w/2);else x=600;y=h2<H?clamp(y,h2/2-10,H+10-h2/2):H/2;return{x:x,y:y,k:W/w}}
+    function S5(t){t=clamp(t,0,1);return t*t*t*(t*(6*t-15)+10)}
+    function state(q){return{s:S5((q-.04)/.6),s2:S5((q-.66)/.2),a:S5((q-.1)/.46),z:S5((q-.78)/.22)}}
+    /* Cámara: recorrido continuo, con muy poco acercamiento */
+    var KF=[[0,385,262,760],[.36,560,268,920],[.68,800,300,820],[.8,820,315,800],[1,600,300,1240]];
+    function cam(q,T){var x,y,w,i=0;
+      if(W/Hh>1.15){while(i<KF.length-2&&q>KF[i+1][0])i++;var a=KF[Math.max(0,i-1)],b1=KF[i],c=KF[i+1],d=KF[Math.min(KF.length-1,i+2)],L=c[0]-b1[0],t=clamp((q-b1[0])/L,0,1),t2=t*t,t3=t2*t;
+        var v=[1,2,3].map(function(j){var m1=i===0?0:(c[j]-a[j])/(c[0]-a[0])*L,m2=i===KF.length-2?0:(d[j]-b1[j])/(d[0]-b1[0])*L;return(2*t3-3*t2+1)*b1[j]+(t3-2*t2+t)*m1+(3*t2-2*t3)*c[j]+(t3-t2)*m2});x=v[0];y=v[1];w=v[2]}
+      else{var p=T.s<1?A.at(T.s):B.at(T.s2),h=mix(mix(560,620,Math.sin(Math.PI*T.s)),650,T.z);w=h*W/Hh;x=mix(p[0],Math.min(975,1215-w/2),T.z);y=mix(mix(280,345,T.s),378,T.z);x=Math.max(x,w/2-10)}
+      if(w*Hh/W>H)y=H/2;return{x:x,y:y,k:W/w}}
     function base(C,q){var k=C.k*dpr;b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,bc.width,bc.height);function tr(dy){b.setTransform(k,0,0,k,bc.width/2-C.x*k,bc.height/2-C.y*k+(dy||0)*dpr)}
       tr();b.lineWidth=.8/C.k;b.strokeStyle='rgba(120,255,248,.1)';b.stroke(grat);
       tr(7);b.fillStyle='#020b0b';b.fill(land);b.fill(china);la.forEach(function(p){b.fill(p)});
       tr();b.lineJoin='round';b.fillStyle='#1b4b4a';b.fill(land);b.lineWidth=1/C.k;b.strokeStyle='rgba(125,245,238,.42)';b.stroke(land);
       var g=b.createLinearGradient(120,120,250,260);g.addColorStop(0,'#13928c');g.addColorStop(1,'#2ef2e8');b.fillStyle=g;b.fill(china);b.strokeStyle='#d8fffd';b.lineWidth=1.5/C.k;b.stroke(china);
-      la.forEach(function(p,i){var f=clamp((q-(.6+i*.012))/.05,0,1);b.fillStyle='#236462';b.fill(p);if(f>0){var g2=b.createLinearGradient(850,220,1120,560);g2.addColorStop(0,'#2ef2e8');g2.addColorStop(1,'#13928c');b.globalAlpha=f;b.fillStyle=g2;b.fill(p);if(f<1){b.globalAlpha=Math.sin(f*Math.PI)*.7;b.fillStyle='#fff';b.fill(p)}b.globalAlpha=1}b.lineWidth=(1+f*.4)/C.k;b.strokeStyle=f>0?'rgba(230,255,253,.85)':'rgba(125,245,238,.55)';b.stroke(p)})}
+      la.forEach(function(p,i){var f=clamp((q-(.56+i*.012))/.13,0,1);b.fillStyle='#236462';b.fill(p);if(f>0){var g2=b.createLinearGradient(850,220,1120,560);g2.addColorStop(0,'#2ef2e8');g2.addColorStop(1,'#13928c');b.globalAlpha=f;b.fillStyle=g2;b.fill(p);b.globalAlpha=1}b.lineWidth=(1+f*.4)/C.k;b.strokeStyle=f>0?'rgba(230,255,253,.85)':'rgba(125,245,238,.55)';b.stroke(p)})}
     function vessel(x,y,a,s){o.save();o.translate(x,y);o.rotate(a);o.scale(s,s);o.shadowColor='rgba(0,0,0,.6)';o.shadowBlur=12;o.shadowOffsetY=6;o.fillStyle='#fff';o.beginPath();o.moveTo(-30,-8);o.lineTo(17,-8);o.quadraticCurveTo(29,-6,34,0);o.quadraticCurveTo(29,6,17,8);o.lineTo(-30,8);o.quadraticCurveTo(-33,0,-30,-8);o.fill();o.shadowColor='transparent';o.shadowBlur=0;o.shadowOffsetY=0;o.fillStyle='#0a2a2a';o.fillRect(-27,-6,43,12);
       var c=['#2ef2e8','#13928c','#d8fffd','#19BFB7'];for(var i=0;i<6;i++)for(var j=0;j<3;j++){o.fillStyle=c[(i*3+j*2+(i>>1))%4];o.fillRect(-17+i*5.5,-5.4+j*3.7,4.8,3.2)}o.fillStyle='#fff';o.fillRect(-26,-6,6,12);o.fillStyle='#13928c';o.fillRect(-24.5,-3,3,6);o.restore()}
     function plane(x,y,a,s,lift){function sh(){o.beginPath();o.moveTo(24,0);o.quadraticCurveTo(22,-3.4,14,-3.4);o.lineTo(5,-3.4);o.lineTo(-7,-23);o.lineTo(-12,-23);o.lineTo(-5,-3.2);o.lineTo(-16,-2.6);o.lineTo(-21,-9);o.lineTo(-25,-9);o.lineTo(-22,0);o.lineTo(-25,9);o.lineTo(-21,9);o.lineTo(-16,2.6);o.lineTo(-5,3.2);o.lineTo(-12,23);o.lineTo(-7,23);o.lineTo(5,3.4);o.lineTo(14,3.4);o.quadraticCurveTo(22,3.4,24,0);o.fill()}
       o.save();o.translate(x+lift*.5,y+lift);o.rotate(a);o.scale(s,s);o.fillStyle='rgba(0,0,0,.38)';sh();o.restore();o.save();o.translate(x,y);o.rotate(a);o.scale(s,s);o.fillStyle='#fff';sh();o.fillStyle='#13928c';o.fillRect(-14,-1,26,2);o.restore()}
-    function over(C,T,q,now){o.setTransform(dpr,0,0,dpr,0,0);o.clearRect(0,0,W,Hh);function X(p){return[W/2+(p[0]-C.x)*C.k,Hh/2+(p[1]-C.y)*C.k]}var sc=W<700?.8:1.12;
+    function over(C,T,q,now){o.setTransform(dpr,0,0,dpr,0,0);o.clearRect(0,0,W,Hh);function X(p){return[W/2+(p[0]-C.x)*C.k,Hh/2+(p[1]-C.y)*C.k]}var sc=W<700?.82:1.25;
       gl.forEach(function(g){var p=X([g[0]+Math.sin(now/2600+g[2])*5,g[1]]),l=g[3]*Math.min(C.k,1.6);o.globalAlpha=Math.max(0,Math.sin(now/900+g[2]))*.4;o.strokeStyle='#a9fff9';o.lineWidth=1.4;o.beginPath();o.moveTo(p[0]-l/2,p[1]);o.quadraticCurveTo(p[0],p[1]-3,p[0]+l/2,p[1]);o.stroke()});o.globalAlpha=1;
       function tr(c,a,e){o.beginPath();var n=Math.max(2,Math.ceil((e-a)*90));for(var i=0;i<=n;i++){var p=X(c.at(a+(e-a)*i/n));i?o.lineTo(p[0],p[1]):o.moveTo(p[0],p[1])}}
       o.lineCap='round';o.setLineDash([2,9]);o.lineDashOffset=-now/60;o.lineWidth=2.4;o.strokeStyle='rgba(255,255,255,.6)';if(T.s<1){tr(A,T.s,1);o.stroke()}if(T.s2<1&&q>.6){tr(B,T.s2,1);o.stroke()}o.lineWidth=1.8;o.strokeStyle='rgba(255,255,255,.4)';if(T.a<1){tr(F,T.a,1);o.stroke()}o.setLineDash([]);
@@ -1722,19 +1757,20 @@ function t(es){ return (LANG === 'en' && I18N_EN[es]) ? I18N_EN[es] : es; }
       function port(p,on,ph){p=X(p);for(var n=0;n<2;n++){var f=((now/1900)+n*.5+ph)%1;o.globalAlpha=(1-f)*(on?.95:.3);o.strokeStyle=on?'#fff':'#7ff7f1';o.lineWidth=2.2;o.beginPath();o.arc(p[0],p[1],7+f*(on?30:14),0,7);o.stroke()}o.globalAlpha=1;o.fillStyle=on?'#fff':'#0a2a2a';o.strokeStyle=on?'#13928c':'#7ff7f1';o.lineWidth=3;o.beginPath();o.arc(p[0],p[1],7,0,7);o.fill();o.stroke()}
       port(M.pts.cn,true,0);port(M.pts.mx,T.s>.97,.3);port(M.pts.ve,T.s2>.97,.6);
       var cv=T.s<1?A:B,t=T.s<1?T.s:T.s2,p=cv.at(t),P=X(p),mv=(t>0&&t<1)?1:.25,step=6/(cv.len*C.k);
-      for(var i=1;i<26;i++){var tt=t-i*step;if(tt<0)break;var w=cv.at(tt),wp=X(w),nx=-Math.sin(w[2]),ny=Math.cos(w[2]),sp=(5+i*.62)*sc+Math.sin(now/170+i)*.8;o.globalAlpha=(1-i/26)*.75*mv;o.fillStyle='#eafffe';[1,-1].forEach(function(d){o.beginPath();o.arc(wp[0]+nx*sp*d,wp[1]+ny*sp*d,(2.3-i*.05)*sc,0,7);o.fill()})}o.globalAlpha=1;
+      for(var i=1;i<26;i++){var tt=t-i*step;if(tt<0)break;var w=cv.at(tt),wp=X(w),nx=-Math.sin(w[2]),ny=Math.cos(w[2]),sp=(5+i*.62)*sc+Math.sin(now/650+i*.7)*.7;o.globalAlpha=(1-i/26)*.75*mv;o.fillStyle='#eafffe';[1,-1].forEach(function(d){o.beginPath();o.arc(wp[0]+nx*sp*d,wp[1]+ny*sp*d,(2.3-i*.05)*sc,0,7);o.fill()})}o.globalAlpha=1;
       vessel(P[0],P[1]+Math.sin(now/700)*1.2,p[2]+Math.sin(now/1100)*.025,sc);
       if(T.a>0&&T.a<1){var ap=F.at(T.a),aP=X(ap),up=Math.sin(Math.PI*T.a);plane(aP[0],aP[1],ap[2],sc*(.8+up*.35),10+up*26)}
       mks.forEach(function(m){var k=m.getAttribute('data-k'),pt={cn:M.pts.cn,po:M.pts.cn,mx:M.pts.mx,ve:M.pts.ve,la:[985,222],seg:A.at(.5),air:F.at(.5),asia:M.lb.asia,ocean:[575,330],latam:M.lb.latam}[k],x=X(pt),inn=true;if(!m.firstChild.classList.contains('sea')){inn=x[0]>-10&&x[0]<W+10&&x[1]>-10&&x[1]<Hh+10;var hw=(m._w&&m._l===LANG?m._w:(m._l=LANG,m._w=m.firstChild.offsetWidth))/2+8;x[0]=clamp(x[0],hw,W-hw);x[1]=clamp(x[1],k==='cn'||k==='la'?92:k==='air'?60:0,Hh-56)}m.style.transform='translate3d('+x[0].toFixed(1)+'px,'+x[1].toFixed(1)+'px,0)';
-        m.classList.toggle('on',!!({cn:q<.36||T.z>.6&&W>700,po:q<.3,seg:T.s>.36&&T.s<.86,air:T.a>.4&&T.a<.99&&T.s<.86,la:T.s>.93,mx:T.s>.97,ve:T.s2>.95,asia:1,ocean:1,latam:1}[k]&&inn))})}
-    function loop(now){raf=0;var dt=Math.min(60,now-(pv||now));pv=now;var r=run.getBoundingClientRect(),g=RM?1:clamp((innerHeight*.14-r.top)/(r.height-innerHeight*.92),0,1);Q+=(g-Q)*(1-Math.exp(-dt/170));if(Math.abs(g-Q)<.0002)Q=g;
-      var T=state(Q),C=cam(Q,T),k=[C.x.toFixed(2),C.y.toFixed(2),C.k.toFixed(4),(Q>.58&&Q<.93)?Q.toFixed(4):Q>.9].join();if(k!==key){key=k;base(C,Q)}over(C,T,Q,now);if(vis&&!RM)raf=requestAnimationFrame(loop)}
+        m.classList.toggle('on',!!({cn:T.s<.3||W/Hh>1.15,po:T.s<.22,seg:T.s>.4&&T.s<.93,air:T.a>.45&&T.s<.93,la:T.s>.95,mx:T.s>.985,ve:T.s2>.97,asia:1,ocean:1,latam:1}[k]&&inn))})}
+    function loop(now){raf=0;var dt=Math.min(50,now-(pv||now))/1000;pv=now;var r=run.getBoundingClientRect(),g=RM?1:clamp(((parseFloat(getComputedStyle(pin).top)||84)-r.top)/Math.max(1,r.height-pin.offsetHeight),0,1);
+      if(snap){Q=g;V=0;snap=false}else{V+=((g-Q)*9-6*V)*dt;V=clamp(V,-.3,.3);Q=clamp(Q+V*dt,0,1);if(Math.abs(g-Q)<.0002&&Math.abs(V)<.0004){Q=g;V=0}}
+      var T=state(Q),C=cam(Q,T),k=[C.x.toFixed(2),C.y.toFixed(2),C.k.toFixed(4),(Q>.55&&Q<.97)?Q.toFixed(4):Q>.9].join();if(k!==key){key=k;base(C,Q)}over(C,T,Q,now);if(vis&&!RM)raf=requestAnimationFrame(loop)}
     function kick(){if(!raf){pv=0;raf=requestAnimationFrame(loop)}}
     size();if('ResizeObserver' in window)new ResizeObserver(function(){size();kick()}).observe(box);else addEventListener('resize',function(){size();kick()});
-    if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)kick()},{rootMargin:'100px'}).observe(run);else vis=true;kick();
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)kick();else snap=true},{rootMargin:'100px'}).observe(run);else vis=true;kick();
   })();
   /* Profundidad con el scroll */
-  var hero=document.getElementById('inicio'),hc=hero.querySelector('.hc'),stats=[].slice.call(document.querySelectorAll('.stat')),cols=document.querySelectorAll('.pcol'),phs=document.querySelectorAll('.duo .ph'),cats=[].slice.call(document.querySelectorAll('.cat')),giant=document.querySelector('.giant'),fT=false;
+  var hero=document.getElementById('inicio'),hc=hero.querySelector('.hc'),stats=[].slice.call(document.querySelectorAll('.stat')),cols=document.querySelectorAll('.pcol'),phs=document.querySelectorAll('.duo .ph'),cats=[].slice.call(document.querySelectorAll('.cat')),svcs=[].slice.call(document.querySelectorAll('.pc.sk')),giant=document.querySelector('.giant'),fT=false;
   function rel(e){var r=e.getBoundingClientRect();return(r.top+r.height/2-innerHeight/2)/innerHeight}
   function frame(){fT=false;var vh=innerHeight;
     var on=0;lit.forEach(function(s){s.classList.toggle('on',RM||s.getBoundingClientRect().top+s.offsetLeft/innerWidth*40<vh*.74)});
@@ -1743,7 +1779,7 @@ function t(es){ return (LANG === 'en' && I18N_EN[es]) ? I18N_EN[es] : es; }
     stats.forEach(function(s,i){var r=s.getBoundingClientRect();s.style.setProperty('--x',(innerWidth>760?clamp((r.top-vh*.45)/vh,0,.6)*(120+i*50):0).toFixed(1)+'px')});
     if(innerWidth>760)cols.forEach(function(c,i){c.style.setProperty('--p',(clamp(rel(c.parentNode),-1.2,1.2)*(i?-90:90)).toFixed(1)+'px')});
     phs.forEach(function(c,i){c.style.setProperty('--p',innerWidth>640?(clamp(rel(c.parentNode),-1,1)*(i?70:-40)).toFixed(1)+'px':'0px')});
-    for(var k=0;k<cats.length-1;k++){var a=cats[k].offsetHeight,g=cats[k+1].getBoundingClientRect().top-cats[k].getBoundingClientRect().top;cats[k].style.setProperty('--sc',(1-.07*clamp(1-g/a,0,1)).toFixed(4))}
+    [cats,svcs].forEach(function(L){for(var k=0;k<L.length-1;k++){var a=L[k].offsetHeight,g=L[k+1].getBoundingClientRect().top-L[k].getBoundingClientRect().top;L[k].style.setProperty('--sc',(1-.07*clamp(1-g/a,0,1)).toFixed(4))}});
     var gr=giant.parentNode.getBoundingClientRect();giant.style.setProperty('--p',(clamp((gr.bottom-vh)/vh,0,1)*140).toFixed(1)+'px')}
   function req(){if(!fT){fT=true;requestAnimationFrame(frame)}}
   split();document.addEventListener('langchange',split);addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
