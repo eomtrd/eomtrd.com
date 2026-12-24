@@ -937,6 +937,8 @@ footer.end{padding-bottom:0}
 /* cursor de buque */
 #ship{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000}
 html.ship,html.ship *{cursor:none!important}
+/* medición de la tarjeta de seguimiento */
+.meas,.meas *{transition:none!important;animation:none!important}.live-card .steps li{box-sizing:border-box}.lc-event,.lc-top{box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1588,9 +1590,21 @@ function t(es){ return (LANG === 'en' && I18N_EN[es]) ? I18N_EN[es] : es; }
     lcEvent.appendChild(b); lcEvent.appendChild(s);
   }
   function liveLoop(){ lcI = (lcI + 1) % 4; renderLive(); }
-  renderLive();
+  /* La tarjeta reserva la altura del ejemplo más largo: así no empuja la página al cambiar */
+  function lockLive(){
+    var els = [lcEvent, lcEvent.parentNode.querySelector('.lc-top')].concat(Array.prototype.slice.call(lcSteps)), max = els.map(function(){ return 0; }), keep = lcI, root = lcEvent.parentNode;
+    els.forEach(function(e){ e.style.minHeight = ''; });
+    root.classList.add('meas');
+    for(var k = 0; k < 4; k++){ lcI = k; renderLive(); els.forEach(function(e, n){ max[n] = Math.max(max[n], e.getBoundingClientRect().height); }); }
+    lcI = keep; renderLive(); void root.offsetWidth; root.classList.remove('meas');
+    els.forEach(function(e, n){ e.style.minHeight = Math.ceil(max[n]) + 'px'; });
+  }
+  lockLive();
   lcTimer = setInterval(liveLoop, 3200);
-  document.addEventListener('langchange', renderLive);
+  document.addEventListener('langchange', lockLive);
+  var lcW = innerWidth;
+  window.addEventListener('resize', function(){ if(innerWidth !== lcW){ lcW = innerWidth; lockLive(); } });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(lockLive);
 
   /* Inclinación 3D de la tarjeta con el cursor */
   var card = document.getElementById('liveCard');
